@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Těžiště Evropy · Atlas EU 27</title>
+<style>/*style.css*/</style>
+<body>
+<header>
+  <div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+    <circle cx="21" cy="21" r="20" fill="#143f46"/><g stroke="#c1ece3" fill="none">
+    <ellipse cx="21" cy="21" rx="8" ry="15" transform="rotate(42 21 21)"/>
+    <ellipse cx="21" cy="21" rx="8" ry="15" transform="rotate(-42 21 21)"/></g>
+    <circle cx="21" cy="21" r="4" fill="#ffb161"/></svg>
+    <div><small>DATOVÝ ATLAS  /  EU 27</small><h1>Těžiště Evropy</h1></div>
+  </div>
+  <div id="metric" class="tabs"><button value="pop" aria-pressed="true">Populace</button><button value="gdp" aria-pressed="false">HDP v PPS</button></div>
+  <button id="info">Metodika a zdroje ↗</button>
+</header>
+<main>
+<section class="panel">
+  <div id="mapbox">
+    <svg id="map" role="img" aria-label="Model zón vlivu populačních nebo ekonomických těžišť států EU"></svg>
+    <div class="mapTitle"><small id="metricLabel"></small><strong id="year"></strong></div>
+    <div id="zoom"><button aria-label="Přiblížit" id="plus">+</button><button aria-label="Oddálit" id="minus">−</button></div>
+    <div id="legend">
+      <label><input id="zones" type="checkbox" checked> Zóny vlivu</label>
+      <label><input id="overlap" type="checkbox" checked> Překryvy</label>
+      <span><i></i> 2 centra</span><span><i class="multi"></i> 3 a více</span>
+    </div>
+    <div id="tooltip" hidden></div>
+  </div>
+  <div id="timeline">
+    <button id="play" aria-label="Přehrát">▶</button>
+    <button id="prev" aria-label="Předchozí rok">‹</button>
+    <div class="range"><input id="slider" type="range" min="1960" max="2026" value="2024" aria-label="Rok"><div id="marks"></div></div>
+    <button id="next" aria-label="Další rok">›</button>
+  </div>
+  <div class="note"><span id="coverage"></span><span>Správní hranice © EuroGeographics</span></div>
+</section>
+<aside>
+  <section class="country">
+    <small>VYBRANÉ TĚŽIŠTĚ</small>
+    <select id="country" aria-label="Stát"></select>
+    <div class="row"><strong id="amount"></strong><span id="change"></span></div>
+    <div class="row muted"><span id="unit"></span><span id="deltaLabel"></span></div>
+    <div class="tabs" id="series"><button value="mass" aria-pressed="true" id="seriesMass">Populace</button><button value="area" aria-pressed="false">Zóna</button><button value="shared" aria-pressed="false">Sdílená plocha</button></div>
+    <svg id="chart" viewBox="0 0 330 110" role="img" aria-label="Vývoj zvoleného ukazatele"></svg>
+    <div class="row muted"><span id="chartKey"></span><button class="link" id="history">Historická měření ↗</button></div>
+    <div class="stats">
+      <div><span>Podíl na váze EU</span><b id="share"></b></div>
+      <div><span>Dominantní zóna</span><b id="area"></b></div>
+      <div><span>Sdílené území</span><b id="shared"></b></div>
+      <div><span id="movementLabel">Posun těžiště</span><b id="move"></b></div>
+    </div>
+    <div id="origin" class="muted"></div>
+  </section>
+  <section class="network">
+    <div class="row"><h2>Vazby mezi centry</h2><label><input id="lines" type="checkbox" checked> Síť</label></div>
+    <div class="tabs" id="links"><button value="gravity" aria-pressed="true">Přitažlivost</button><button value="km" aria-pressed="false">Blízkost</button><button value="overlap" aria-pressed="false">Překryv</button></div>
+    <div id="partners"></div>
+    <div class="muted" id="caption"></div>
+    <div id="pair"><div class="row"><label for="other">Vývoj vazby s druhým centrem</label><select id="other"></select></div>
+    <svg id="trace" viewBox="0 0 330 76" role="img"></svg></div>
+  </section>
+</aside>
+</main>
+<footer>Eurostat · INSEE · GISCO &nbsp; / &nbsp; Model pro dnešních 27 členů EU. Spojnice vyjadřují potenciál vazeb, skutečné toky osob a zboží nejsou měřeny.</footer>
+<dialog id="dialog">
+  <button id="close" aria-label="Zavřít">×</button>
+  <div id="past"></div>
+  <div id="method">
+    <small>DATOVÝ ATLAS / EU 27</small><h2>Jak číst mapu</h2>
+    <p>Kliknutím na bod nebo stát vyberete jeho těžiště. Přiblížení se soustředí na výběr. Velikost bodu roste s podílem na součtu vah v daném roce. Barva území odpovídá nejsilnějšímu centru v místě, tenká bílá čára vyznačuje státní hranici.</p>
+    <h3>Obyvatelstvo a růst</h3>
+    <p>Graf ukazuje počty k 1. lednu podle <a href="https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table">Eurostatu</a>, pro celé Německo včetně bývalé NDR a pro metropolitní Francii podle <a href="https://www.insee.fr/fr/statistiques/8721185">INSEE</a>. Růst je roční rozdíl logaritmů × 100. Přerušovaná křivka je odhad na rok dopředu z poslední známé hodnoty a logaritmického trendu za předchozích 10 let. Zlomy v řadách a změny hranic mohou růst zkreslit. Například Kypr v roce 1975 má příznak zlomu. Při rozdílu mezi regionálním součtem a mapovou vahou nad 1 % se zobrazí upozornění. Rozložení regionů určuje polohu, národní řada určuje růst.
+    </p><p>Při zpětném testu za roky 1971–2026 spočítáme každý odhad pouze z tehdy předcházejících hodnot dnešní řady. Průměrná absolutní procentní chyba všech 1 512 odhadů je 0,42 %, při převzetí poslední hodnoty 0,65 %. Výsledky zahrnují i statistické zlomy.</p>
+    <p>Váhy mapy vylučují zámořské části Francie, Azory, Madeiru, Kanárské ostrovy, Ceutu a Melillu. U Španělska a Portugalska používáme podíl zbývající populace v letech 2000–2025, mimo období nejbližší dostupný podíl. V populačním grafu zůstává celý národní součet obou zemí.</p>
+    <h3>Polohy a HDP</h3>
+    <p>Těžiště je sférický průměr středů regionů GISCO, vážený <a href="https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjanaggr3/default/table">počtem obyvatel</a> nebo <a href="https://ec.europa.eu/eurostat/databrowser/view/nama_10r_3gdp/default/table">HDP v běžných cenách ve standardech kupní síly (PPS)</a>. Používáme regiony NUTS 3 z roku 2024, u chybějících ekonomických údajů také NUTS 2. Změny rozlišení mohou těžiště posunout. Pro HDP sledujeme vývoj podílu, hodnoty nejsou očištěné o inflaci.</p>
+    <p>Chybí-li úplné rozložení, používáme nejbližší dostupnou polohu (dutý bod). Před rokem 2000 jde vždy o scénář se starými počty a novější geografií. Belgie v letech 2000–2002 používá národní HDP a polohu z roku 2003. Jediný region v Lucembursku a na Kypru neumožňuje měřit vnitřní pohyb. Těžiště mohou ležet i mimo stát.</p>
+    <h3>Vliv, průniky a vazby</h3>
+    <p>Pro každý čtverec 10 × 10 km se středem na území EU počítáme vliv <b>podíl / (d² + 40²)</b>, kde d je vzdálenost po kouli v km. Zóna patří nejsilnějšímu centru. Šrafy označují místa, kde alespoň dvě centra dosahují dvou třetin nejvyššího vlivu. Tam se sdílené plochy započítají každému z nich i každé dvojici. Oranžová označuje vícenásobný průnik.</p>
+    <p>Přitažlivost dvojice je součin podílů dělený (d² + 40²). Nejsilnější dvojice v daném roce má index 100. Blízkost řadí dvojice podle vzdálenosti, překryv podle společné plochy. Mapa zobrazuje pět hlavních vazeb výběru a šedě výběr z 22 předních vazeb v celé EU. Silnější čáry značí vyšší pořadí v dané skupině. Graf dvojice lze měnit nezávisle na tomto výběru. Parametry jsou scénářové. Model nezná dopravní síť, bariéry ani konkurenci mimo EU. Malé a pobřežní zóny jsou přibližné.</p>
+    <p>Eurostat / GISCO, správní hranice © EuroGeographics. <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units">Podmínky nekomerčního užití</a>.</p>
+  </div>
+</dialog>
+<script id="data" type="application/json">/*data*/</script>
+<script>/*model.js*/</script>
+<script>/*map.js*/</script>
+<script>/*view.js*/</script>
+</body></html>

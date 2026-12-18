@@ -1,4 +1,4 @@
-"""Build the EU time series and regional network estimates. Requires Python and Node.js."""
+"""Build the offline EU atlas and its tidy time series. Requires Python and Node.js."""
 import csv
 import json
 import subprocess
@@ -147,12 +147,18 @@ def build():
                                    (row['forecast_from_previous'], frames[year-1][c]['population'])])
             writer.writerow([c, YEARS.start+WINDOW+1, YEARS.stop-1, len(errors),
                              *(round(sum(e)/len(e), 5) for e in zip(*errors))])
-    # Send the country panel and land mask to the network model.
+    # Compact, self-contained file, also usable under file://.
     payload = dict(fields=fields, frames={y:{c:list(r.values()) for c,r in frame.items()}
                                        for y,frame in frames.items()}, history=history,
                    shapes=json.loads((DATA / 'boundaries.json').read_text()))
-    subprocess.check_output(['node', ROOT / 'analysis/network.js'],
+    traces = subprocess.check_output(['node', ROOT / 'analysis/network.js'],
                                       input=json.dumps(payload), text=True)
+    payload['traces'] = json.loads(traces)
+    template = (ROOT / 'atlas/index.html').read_text()
+    for name in ['style.css', 'model.js', 'map.js', 'view.js']:
+        template = template.replace('/*'+name+'*/', (ROOT / 'atlas' / name).read_text())
+    out = template.replace('/*data*/', json.dumps(payload, separators=(',',':')).replace('<', r'\u003c'))
+    (OUT / 'atlas.html').write_text(out)
 
 
 if __name__ == '__main__':
