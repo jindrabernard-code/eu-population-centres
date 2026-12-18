@@ -2,9 +2,30 @@
 
 Where is the population centre (mean centre of population) of each of the 27 current EU member states, how has it moved since the first reliable population census, and how did the states and their main urban centres grow along the way?
 
-This repository is the data companion of a paper in preparation. It currently holds reference data on census history and national population totals. Code, harmonised census series and results will follow.
+This repository is the data companion of a paper in preparation. It combines reference data on census history and national populations with an exploratory model of population growth, economic centres and spatial interaction.
 
-## Scope
+## Annual population animations
+
+[**27 countries, 1960–2026**](results/population-1960-2026.gif) · [**1,149 regions, 2014–2025**](results/regions-2014-2025.gif)
+
+Each frame represents January 1 of one year. Circle area tracks population on a fixed scale within each GIF. Teal indicates growth since the first frame and orange indicates decline. The dashed circles in the national animation preserve the 1960 size at each current location. The regional animation ranks the ten largest percentage increases and decreases since 2014 each year. Numbers on the map link to the two lists. [2025 snapshot](results/regions-2025.png) · [Annual rankings with NUTS codes](results/region-rankings.csv). [Data coverage and rendering instructions](analysis/README.md#annual-animations).
+
+## Explore the atlas
+
+[Download the interactive atlas](results/atlas.html) and open the saved HTML in a browser. The interface is in Czech and works offline. Select a country, play the timeline, switch between population (1960–2026) and GDP in purchasing power standards (2000–2024), or compare any two centres. Historical observations before 1960 are available separately.
+
+![EU population and GDP centres in 2024 with the strongest links from Czechia highlighted](results/preview.png)
+
+**© EuroGeographics for the administrative boundaries.** Eurostat, GISCO and INSEE. The zones and links are model estimates. Only 2014–2025 has complete same-year NUTS 3 population coverage for all 27 states. Hollow markers use a position from a different year. [Methods, data provenance, caveats, tests and build instructions](analysis/README.md).
+
+| Results | Coverage |
+| --- | --- |
+| [Annual centres, growth and weights](results/centres.csv) | 1,809 country-years |
+| [Modelled influence zones](results/zones.csv) | 2,484 country-year-metric rows |
+| [Pairwise distances, gravity and intersections](results/connections.csv) | 32,292 pair-year-metric rows |
+| [One-year growth backtest](results/backtest.csv) | 56 forecasts per state |
+
+## Research scope
 
 - **States:** the 27 current EU member states, always within their present-day borders.
 - **Period:** from the first complete census with published counts for small territorial units (municipalities, parishes, districts) up to the 2021 census round, extended with Eurostat annual estimates.
@@ -98,7 +119,7 @@ Total population of each member state at each census, register count or official
 
 Population on 1 January for all 27 states, 1960–2026, from Eurostat dataset [demo_gind](https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table) (retrieved 10 December 2026). Germany appears twice: `DE` follows the territory of the former Federal Republic before 1991, `DE_TOT` includes the former GDR. France appears as `FR` (from 1982, including overseas departments) and `FX` (metropolitan France).
 
-## Planned data sources
+## Further data sources
 
 | Source | Content | Use |
 | --- | --- | --- |
@@ -115,4 +136,4 @@ Population on 1 January for all 27 states, 1960–2026, from Eurostat dataset [d
 
 ## Status
 
-Work in progress. Published so far: the census reference table, national population measurements and Eurostat annual population.
+The regional model estimates national mean centres from NUTS points. Municipal harmonisation, historical centre reconstruction from censuses, median centres, functional urban areas and primacy remain open research tasks.
