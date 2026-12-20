@@ -14,6 +14,10 @@ Each frame represents January 1 of one year. Circle area tracks population on a 
 
 [**Six slides, PDF**](results/linkedin/carousel.pdf) · [PNG files](results/linkedin/). Since 2000 the capital areas of the fastest-converging states have taken a larger share of national GDP: Sofia rose from 29% to 46% of Bulgaria's GDP, Vilnius from 34% to 46%, Budapest from 43% to 50% and Bucharest from 22% to 29%. In Bulgaria the GDP centre moved from 12 to 34 km away from the population centre. [Gap between centres](results/centre-gap.csv) · [Capital-area shares](results/capital-share.csv) · [Method and caveats](analysis/README.md#population-vs-economic-centres-and-capital-concentration).
 
+## Births, migration and ageing (English carousel)
+
+[**Seven slides, PDF**](results/linkedin-demography/carousel.pdf) · [PNG files](results/linkedin-demography/). Between 2014 and 2025, 960 of 1,149 regions recorded more deaths than births. The EU-27 grew by 2.0%: natural change was −1.8% and net migration +3.8%. 36% of Europeans live in regions that grow only through migration. Regions that lost more than 10% of their population added 4.3 years to their median age, against about 1 year in growing regions. [Regional components](results/growth-components.csv) · [Country summary](results/growth-components-countries.csv) · [Method and caveats](analysis/README.md#natural-change-migration-and-ageing).
+
 ## Explore the atlas
 
 [Download the interactive atlas](results/atlas.html) and open the saved HTML in a browser. The interface is in Czech and works offline. Select a country, play the timeline, switch between population (1960–2026) and GDP in purchasing power standards (2000–2024), or compare any two centres. Historical observations before 1960 are available separately.

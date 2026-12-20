@@ -43,7 +43,7 @@ def svg(body):
             f'<rect width="{W}" height="{H}" fill="#ffffff"/>{"".join(body)}</svg>\n')
 
 
-def header(page, kicker, title_lines, sub_lines):
+def header(page, kicker, title_lines, sub_lines, total=6):
     z = [txt(64, 92, kicker.upper(), 20, POP, 700, extra='letter-spacing="2.5"')]
     y = 150
     for line in title_lines:
@@ -53,15 +53,15 @@ def header(page, kicker, title_lines, sub_lines):
     for line in sub_lines:
         z.append(txt(64, y, line, 23, MUTED))
         y += 32
-    z.append(txt(W - 64, 92, f"{page}/6", 20, FAINT, 600, "end"))
+    z.append(txt(W - 64, 92, f"{page}/{total}", 20, FAINT, 600, "end"))
     return z, y
 
 
-def footer(note=None):
+def footer(note=None, source=SOURCE):
     z = [f'<line x1="64" y1="{H-90}" x2="{W-64}" y2="{H-90}" stroke="{GRID}" stroke-width="1"/>']
     if note:
         z.append(txt(64, H - 104, note, 17, MUTED))
-    z.append(txt(64, H - 58, SOURCE, 15, FAINT))
+    z.append(txt(64, H - 58, source, 15, FAINT))
     z.append(txt(64, H - 34, "Data and code: " + REPO, 15, FAINT))
     return z
 

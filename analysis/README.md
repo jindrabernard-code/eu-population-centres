@@ -83,3 +83,17 @@ uv run --with cairosvg --with pypdf python -B analysis/render_linkedin.py
 ```
 
 The slides use Noto Sans. CairoSVG reads only the first font family, so set `LINKEDIN_FONT` (for example `LINKEDIN_FONT=Roboto`) when Noto Sans is not installed. The bundled PNG and PDF files were rendered with Roboto.
+
+## Natural change, migration and ageing
+
+`analysis/import_demography.py` extracts births, deaths, population on January 1, median age, the share aged 65+ and the old-age dependency ratio for the 1,149 NUTS 3 regions, 2014–2025, from Eurostat [demo_r_gind3](https://doi.org/10.2908/demo_r_gind3) and [demo_r_pjanind3](https://doi.org/10.2908/demo_r_pjanind3) into [nuts3_demography.csv](../data/nuts3_demography.csv). The bundled extract was downloaded on 20 December 2026. Pass `--download <new empty folder>` to fetch fresh SDMX-CSV files, or a folder that already holds them. The `note` column records Eurostat flags and the two repairs:
+
+- Croatia recoded its continental counties in NUTS 2021, and births and deaths before 2020 exist only under the NUTS 2016 codes. The counties are unchanged and births match one to one, so HR041–HR04E are mapped to HR021–HR065. Populations always come from the current codes.
+- Five Sardinian provinces (ITG2D–ITG2H) lack 2019 deaths. The 2018 value is carried forward.
+
+`python3 -B analysis/demography.py` splits each region's change from January 1, 2014 to January 1, 2025 into natural change (births minus deaths, 2014–2024) and net migration (the remainder). This matches Eurostat's "net migration plus statistical adjustment", so census revisions and register corrections end up in migration. This matters for Croatia and Poland after the 2021 census round. People displaced from Ukraine are counted differently between countries.
+
+- [growth-components.csv](../results/growth-components.csv) gives one row per region: both components, rates relative to the 2014 population, a four-way type (growing with natural increase, growing only through migration, shrinking despite net inflow, shrinking with net outflow), median age in 2014 and 2025, and the share aged 65+ in 2025.
+- [growth-components-countries.csv](../results/growth-components-countries.csv) gives one row per country plus EU-27: the components, the population share and number of regions of each type, and the same figures for the capital area against the rest of the country, using [capital_areas.csv](../data/capital_areas.csv). Capital-area median ages are population-weighted means of regional medians, an approximation.
+
+`python3 -B analysis/linkedin_demography.py` draws the seven slides in [results/linkedin-demography](../results/linkedin-demography/). `analysis/render_linkedin.py` renders both carousels, or only the folders given as arguments.

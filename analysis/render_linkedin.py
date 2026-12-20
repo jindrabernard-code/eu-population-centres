@@ -1,4 +1,7 @@
-"""Render results/linkedin/*.svg to PNG and one carousel PDF.
+"""Render each carousel folder's SVG slides to PNG and one carousel PDF.
+
+Folders default to results/linkedin and results/linkedin-demography; pass
+other folders as arguments.
 
 Uses rsvg-convert when installed, otherwise CairoSVG + pypdf, for example:
 
@@ -6,14 +9,16 @@ Uses rsvg-convert when installed, otherwise CairoSVG + pypdf, for example:
 """
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
-DIR = Path(__file__).resolve().parent.parent / "results/linkedin"
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT = ("results/linkedin", "results/linkedin-demography")
 
 
-def main():
-    svgs = sorted(DIR.glob("*.svg"))
-    pdf = DIR / "carousel.pdf"
+def render(folder):
+    svgs = sorted(folder.glob("*.svg"))
+    pdf = folder / "carousel.pdf"
     if shutil.which("rsvg-convert"):
         for s in svgs:
             subprocess.run(["rsvg-convert", "-o", s.with_suffix(".png"), s], check=True)
@@ -28,7 +33,12 @@ def main():
             writer.add_page(PdfReader(io.BytesIO(cairosvg.svg2pdf(url=str(s)))).pages[0])
         with open(pdf, "wb") as f:
             writer.write(f)
-    print(f"{len(svgs)} PNG files and {pdf.name} in {DIR}")
+    print(f"{len(svgs)} PNG files and {pdf.name} in {folder}")
+
+
+def main():
+    for d in sys.argv[1:] or DEFAULT:
+        render(ROOT / d)
 
 
 if __name__ == "__main__":
