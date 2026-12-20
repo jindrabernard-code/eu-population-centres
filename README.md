@@ -10,6 +10,10 @@ This repository is the data companion of a paper in preparation. It combines ref
 
 Each frame represents January 1 of one year. Circle area tracks population on a fixed scale within each GIF. Teal indicates growth since the first frame and orange indicates decline. The dashed circles in the national animation preserve the 1960 size at each current location. The regional animation ranks the ten largest percentage increases and decreases since 2014 each year. Numbers on the map link to the two lists. [2025 snapshot](results/regions-2025.png) · [Annual rankings with NUTS codes](results/region-rankings.csv). [Data coverage and rendering instructions](analysis/README.md#annual-animations).
 
+## Capitals pulling away (English carousel)
+
+[**Six slides, PDF**](results/linkedin/carousel.pdf) · [PNG files](results/linkedin/). Since 2000 the capital areas of the fastest-converging states have taken a larger share of national GDP: Sofia rose from 29% to 46% of Bulgaria's GDP, Vilnius from 34% to 46%, Budapest from 43% to 50% and Bucharest from 22% to 29%. In Bulgaria the GDP centre moved from 12 to 34 km away from the population centre. [Gap between centres](results/centre-gap.csv) · [Capital-area shares](results/capital-share.csv) · [Method and caveats](analysis/README.md#population-vs-economic-centres-and-capital-concentration).
+
 ## Explore the atlas
 
 [Download the interactive atlas](results/atlas.html) and open the saved HTML in a browser. The interface is in Czech and works offline. Select a country, play the timeline, switch between population (1960–2026) and GDP in purchasing power standards (2000–2024), or compare any two centres. Historical observations before 1960 are available separately.

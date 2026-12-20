@@ -66,3 +66,20 @@ After building the model, run `node analysis/timelapse.js` with `rsvg-convert` (
 - [Regional animation](../results/regions-2014-2025.gif) uses complete January 1 population records for the 1,149 retained NUTS 3 regions. Each year lasts three seconds with a six-second hold on the final [2025 frame](../results/regions-2025.png). Points are fixed at regional centroids. Numbered badges connect to the points by leader lines. [Regional labels](https://docs.ted.europa.eu/eforms/latest/reference/code-lists/nuts.html) are shortened or translated for display. In particular BG412 refers to Sofia province, distinct from the capital BG411. Regional and national totals can differ due to revisions and population definitions described above.
 - [Regional rankings](../results/region-rankings.csv) are recalculated each year from 2015 through 2025 across all 1,149 regions. For year t, rank by 100 × (P[t] / P[2014] − 1). The ten largest positive changes are shown in teal, the ten most negative in orange. Rank before rounding to one decimal on screen, breaking exact ties by ascending NUTS code. The baseline frame has no ranks. The accompanying CSV retains six decimal places and both population counts.
 - For both, the total and sidebar percentages are cumulative relative to the first frame. Only the country sidebar keeps a fixed selection. Each small line uses its own vertical range over the full period. Compare the numeric percentages to judge the size of changes across places. Colour is neutral for changes smaller than 0.05% in magnitude. Increasing intensity begins at 15% and 30% nationally, 6% and 12% regionally. Source breaks can contribute to abrupt changes.
+
+## Population vs economic centres and capital concentration
+
+`python3 -B analysis/divergence.py` writes two tables from the NUTS 3 snapshot. A country-year is kept only when every retained NUTS 3 region of that country has both population and GDP, and only up to 2023, because NUTS 3 GDP for 2024 covers 427 of 1,149 regions. Outermost regions are excluded as above. Malta is kept in the gap table, while Luxembourg and Cyprus (one region each) are not computed.
+
+- [centre-gap.csv](../results/centre-gap.csv) holds the population- and GDP-weighted mean centres from the same regions and year, the great-circle distance between them (`gap_km`), and each centre's distance to the core NUTS 3 region of the capital. Unlike `centres.csv`, no positions are borrowed from other years, so the series start in different years (Germany, Latvia, Poland, the Netherlands, Portugal and Finland in 2014).
+- [capital-share.csv](../results/capital-share.csv) holds the capital area's share of national population and GDP and the ratio of GDP per inhabitant in the capital area to the rest of the country. Capital areas are listed in [capital_areas.csv](../data/capital_areas.csv): the capital city plus the adjoining NUTS 3 regions of its commuter belt, approximating Eurostat metropolitan regions. Malta, Luxembourg and Cyprus are left out. The choice of belt moves the levels, especially the per-head ratio. Regional GDP is counted at the place of work, so commuting raises the capital's GDP per inhabitant. Irish GDP is distorted by multinational accounting.
+
+`python3 -B analysis/linkedin_charts.py` turns both tables into six English 1080 × 1350 SVG slides in [results/linkedin](../results/linkedin/). `analysis/render_linkedin.py` converts them to PNG and one `carousel.pdf`, using `rsvg-convert` when it is installed and otherwise CairoSVG with pypdf:
+
+```sh
+python3 -B analysis/divergence.py
+python3 -B analysis/linkedin_charts.py
+uv run --with cairosvg --with pypdf python -B analysis/render_linkedin.py
+```
+
+The slides use Noto Sans. CairoSVG reads only the first font family, so set `LINKEDIN_FONT` (for example `LINKEDIN_FONT=Roboto`) when Noto Sans is not installed. The bundled PNG and PDF files were rendered with Roboto.
