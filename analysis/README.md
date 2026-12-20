@@ -97,3 +97,23 @@ The slides use Noto Sans. CairoSVG reads only the first font family, so set `LIN
 - [growth-components-countries.csv](../results/growth-components-countries.csv) gives one row per country plus EU-27: the components, the population share and number of regions of each type, and the same figures for the capital area against the rest of the country, using [capital_areas.csv](../data/capital_areas.csv). Capital-area median ages are population-weighted means of regional medians, an approximation.
 
 `python3 -B analysis/linkedin_demography.py` draws the seven slides in [results/linkedin-demography](../results/linkedin-demography/). `analysis/render_linkedin.py` renders both carousels, or only the folders given as arguments.
+
+## Regional convergence
+
+`python3 -B analysis/convergence.py` measures whether poorer regions catch up in GDP per inhabitant (PPS, current prices). It uses balanced panels only: every region of every included country must have population and GDP in every year of the window. The last year is 2023.
+
+| Sample | Level | Years | Countries | Regions | Role |
+| --- | --- | --- | --- | --- | --- |
+| `main` | NUTS 2 | 2014–2023 | 27 | 234 | Main estimate |
+| `main_excl_ie` | NUTS 2 | 2014–2023 | 26 | 231 | Without Ireland, whose GDP reflects multinational accounting |
+| `nuts3` | NUTS 3 | 2014–2023 | 26 (no IE) | 1,141 | Finer regions, more commuting distortion |
+| `long` | NUTS 2 | 2003–2023 | 19 | 135 | Longer window. Lacks DE, DK, EL, HR, IE, NL, PL and PT, whose 2024 NUTS 2 boundaries have no complete back series |
+
+- **Beta convergence** ([convergence-estimates.csv](../results/convergence-estimates.csv)). OLS of each region's average annual log growth of GDP per head on the log of its starting level, both relative to the sample's EU average. The slope is the same as with unscaled values, because the EU average shifts every region by the same amount. Standard errors are heteroskedasticity-robust (HC1). Implied speed λ = −ln(1 + βT)/T and half-life ln 2/λ. The *within countries* specification adds country fixed effects (within transformation), so each region is compared only with other regions of its own country. Single-region countries drop out of that specification. Regions are unweighted.
+- **Theil decomposition** ([inequality.csv](../results/inequality.csv)). Population-weighted Theil T index of regional GDP per head for each year, split exactly into a between-country term (national totals) and a within-country term (each country's regional Theil, weighted by its GDP share). The file also gives the standard deviation of log GDP per head (unweighted sigma convergence) and the population-weighted coefficient of variation.
+- **Per country** ([inequality-countries.csv](../results/inequality-countries.csv)). Population-weighted coefficient of variation, Theil index and richest-to-poorest ratio across NUTS 3 regions, for every year in which a country with three or more regions is complete.
+- [convergence-regions.csv](../results/convergence-regions.csv) holds the regional inputs: GDP per head, indices relative to the EU and to the country, and annual growth relative to both.
+
+Caveats: GDP is counted at the place of work, so commuter belts look poorer and core cities richer, more at NUTS 3 than at NUTS 2. PPS at current prices adjusts for national price levels but not for inflation over time, so only relative measures are used. Nine years is a short window for beta convergence, and outliers such as Southern Ireland (IE05) or Western Macedonia (EL53, lignite phase-out) move single-period estimates.
+
+`python3 -B analysis/linkedin_convergence.py` draws the six slides in [results/linkedin-convergence](../results/linkedin-convergence/), which `analysis/render_linkedin.py` renders together with the other carousels.

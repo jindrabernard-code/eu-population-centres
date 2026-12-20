@@ -18,6 +18,10 @@ Each frame represents January 1 of one year. Circle area tracks population on a 
 
 [**Seven slides, PDF**](results/linkedin-demography/carousel.pdf) · [PNG files](results/linkedin-demography/). Between 2014 and 2025, 960 of 1,149 regions recorded more deaths than births. The EU-27 grew by 2.0%: natural change was −1.8% and net migration +3.8%. 36% of Europeans live in regions that grow only through migration. Regions that lost more than 10% of their population added 4.3 years to their median age, against about 1 year in growing regions. [Regional components](results/growth-components.csv) · [Country summary](results/growth-components-countries.csv) · [Method and caveats](analysis/README.md#natural-change-migration-and-ageing).
 
+## Convergence across and within countries (English carousel)
+
+[**Six slides, PDF**](results/linkedin-convergence/carousel.pdf) · [PNG files](results/linkedin-convergence/). Across 234 NUTS 2 regions, 2014–2023, poorer regions grew faster than the EU average: β = −0.018 a year, so half of a region's gap closes in about 34 years. Measured against their own country's regions, the half-life is about 135 years, and over 2003–2023 within-country convergence is zero. In the 19-state panel since 2003, the between-country part of regional inequality (Theil) fell by 82% and the within-country part rose by 17%. [Estimates](results/convergence-estimates.csv) · [Inequality decomposition](results/inequality.csv) · [Method and caveats](analysis/README.md#regional-convergence).
+
 ## Explore the atlas
 
 [Download the interactive atlas](results/atlas.html) and open the saved HTML in a browser. The interface is in Czech and works offline. Select a country, play the timeline, switch between population (1960–2026) and GDP in purchasing power standards (2000–2024), or compare any two centres. Historical observations before 1960 are available separately.

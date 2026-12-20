@@ -1,6 +1,6 @@
 """Render each carousel folder's SVG slides to PNG and one carousel PDF.
 
-Folders default to results/linkedin and results/linkedin-demography; pass
+Folders default to the three carousels in results/; pass
 other folders as arguments.
 
 Uses rsvg-convert when installed, otherwise CairoSVG + pypdf, for example:
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT = ("results/linkedin", "results/linkedin-demography")
+DEFAULT = ("results/linkedin", "results/linkedin-demography", "results/linkedin-convergence")
 
 
 def render(folder):
